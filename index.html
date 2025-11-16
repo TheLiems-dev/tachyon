@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="device-width, initial-scale=1.0">
+    <title>Trang Tin Tức</title>
+    <style>
+        .body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: rgb(171, 169, 169);
+}
+* {
+    box-sizing: border-box;
+}
+a {
+    text-decoration: none;
+    color: #000;
+}
+a :hover {
+    color: red;
+}
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+img {
+    max-width: 100%;
+    height: auto;
+}
+h2, h3, h4, p {
+    margin: 0 0 10px 0;
+}
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.top-nav {
+    background-color: #00827f;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+.top-nav .logo {
+    font-size: 24px;
+    font-weight: bold;
+    padding:  10px 0;
+}
+.top-nav nav ul {
+    display: flex;
+}
+.top-nav nav a {
+    color: #fff;
+    padding: 15px 20px;
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+}
+.top-nav nav a.active {
+    background-color: #00a09b;
+}
+.main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 2px solid #f0f2f5;
+}
+.hero-story img {
+    width: 280px;
+    object-fit: cover;
+}.hero-story h2 {
+    font-size: 22px;
+    line-height: 1.3;
+}
+.hero-story .meta {
+    font-size: 12px;
+    color: #888;
+    display: block;
+    margin-bottom: 5px;
+}
+.hero-story p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+.small-story {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+.small-story img {
+    width: 120px;
+    height: 80px;
+    object-fit: cover;
+}
+.small-story h3 {
+    font-size: 16px;
+    line-height: 1.4;
+
+}
+.small-story meta {
+    font-size: 12px;
+    color: #888;
+    display: block;
+    margin-bottom: 5px;
+}
+.secondary-content {
+    border-left: 1px solid #eee;
+    padding-left: 20px;
+}
+.tiny-story {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+.tiny-story img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+}
+.tiny-story h4 {
+    font-size: 14px;
+    line-height: 1.4;
+    margin: 0;
+}
+.sidebar-right {
+    border-left: 1px solid #eee;
+    padding-left: 20px;
+
+}
+.widget {
+    margin-bottom: 20px;
+}
+.widget-tittle {
+    color: #fff;
+    font-size: 16px;
+    padding: 10px 15px;
+    margin-bottom: 0;
+}
+.red-bg {
+    background-color: #c00;
+}
+.widget-content {
+    border: 1px solid #ddd;
+    border-top: none;
+    padding: 15px;
+    font-size: 14px;
+}
+.poll p {
+    font-weight: bold;
+    font-size: 15px;
+}
+.poll div {
+    margin-bottom: 8px;
+}
+.poll .buttons {
+    margin-top: 15px;
+}
+.poll .btn-gray {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+.poll .btn-red {
+    background-color: #c00;
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    cursor: pointer;
+    margin-left: 5px;
+}
+.useful-links li {
+    margin-bottom: 10px;
+    padding-left: 15px;
+    position: relative;
+}
+.useful-links li::before {
+    content: '.';
+    color: #c00;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px;
+}
+.section-tittle {
+    font-size: 18px;
+    padding: 8px 15px;
+    color: #fff;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+.bottom-story img {
+    width: 100%;
+    margin-bottom: 18px;
+}
+.bottom-story h3{ 
+    font-size: 18px;
+}
+.bottom-links {
+    margin-top: 15px;
+}
+.bottom-links li {
+    list-style-type: disc;
+    margin-left: 20px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+.footer-bar {
+    height: 20px;
+    background-color: #00827f;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="top-nav">
+            <div class="logo">NEWS</div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Xã Hội</a></li>
+                    <li><a href="#">Kinh Doanh(Cá độ)</a></li>
+                    <li><a href="#">Quốc Tế</a></li>
+                    <li><a href="#">Quân Sự</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="main-grid">
+            <section class="main-content">
+                <article class="hero-story">
+                    <img src="https://preview.redd.it/id-like-to-hear-your-symboli-rudolf-type-jokes-v0-v86teyl76ftf1.jpeg?auto=webp&s=e75522a460d54d06999012d9c7d3397e94c986f4" alt="Rudolf">
+                    <div class="story-content">
+                        <span class="meta">14:54PM</span>
+                        <h2><a href="#">Đạt được Tripple Crown danh giá,Symboli Rudolf tiếp tục chuỗi kể truyện cười của mình sau mỗi chặng đua cô ấy thắng trên con đường dành lấy danh hiệu Tripple Crown?</a></h2>
+                        <p>(UTV(UmaTV))- Sau khi giành được danh hiệu Tripplee Crown, Symboli Rudolf khẳng định bản thân còn đua ngày nào cô ấy còn kể truyện cười tiếp</p>
+                    </div>
+                </article>
+                <article class="small-story">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSud0p8F6sVj123RE96wECVEytS3co300oHaA&s" alt="Tachyon explosion">
+                    <div class="story-content">
+                        <span class="meta">06 tháng 10 | 18:55</span>
+                        <h3><a href="#"> Phòng thí nghiệm của Agnes Tachyon lại phát nổ, nhân chứng Cafe nói gì sau vụ nổ? </a></h3>
+
+                    </div>
+                    <div class="story-content">
+                        <img src="https://preview.redd.it/which-uma-musume-banner-should-be-in-the-next-banner-and-v0-ssvaa68tsozc1.png?auto=webp&s=13ecae5b521d09e13d34ef07374a19a7fc51c6b8" alt="Gentildonna">
+                        <span class="meta">07 tháng 10 | 19:30</span>
+                        <h3><a href="#">Những lưu ý khi huấn luyện Gentildonna</a></h3>
+                    </div>
+                </article>
+            </section>
+            <aside class="secondary-content">
+                <article class="tiny-story">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwYnvViv365QGsXREtCR6LZ4sNCApG0Jv6RQ&s" alt="Maruzensky">
+                    <h4><a href="#">Người tình tuổi "teen" xinh đẹp</a></h4>
+                </article>
+                <article class="tiny-story">
+                    <img src="https://i.redd.it/qecw1blivgcf1.jpeg" alt="Gold Ship">
+                    <h4><a href="#">Gold Ship bất ngờ luyện tập</a></h4>
+                </article>
+                <article class="tiny-story">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSCP3k_zdb9WO3x0zJDfDqdO-Oum0W08Vmxg&s" alt="">
+                    <h4><a href="#">HLV Roppei: Đừng mơ thắng được Oguri khi đói</a></h4>
+                </article>
+            </aside>
+            <aside class="sidebar-right">
+                <div class="widget">
+                    <h3 class="widget-tittle red-bg">THĂM DÒ</h3>
+                    <div class="widget-content poll">
+                        <p>Bạn thích TeioxMcQueen hay IkunoxMcQueen hay McQueenxSundaySilenece?</p>
+                        <form>
+                            <div><input type="radio" name="poll" id="opt1"><label for="opt1">1.TeioxMcQueen </label></div>
+                            <div><input type="radio" name="poll" id="opt2"><label for="opt1">2. IkunoxMcQueen </label></div>
+                            <div><input type="radio" name="poll" id="opt3"><label for="opt1">3. McQueenxSundaySilenece</label></div>
+                            <div class="buttons">
+                                <button type="submit" class="btn-gray">GỬI</button>
+                                <button type="button" class="btn-red">KẾT QUẢ</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="widget">
+                    <h3 class="widget-tittle red-bg">ĐUA NGỰA HIỆN TẠI VÀ TRƯỚC KIA</h3>
+                    <div class="widget-content">
+                        <ul class="useful-links">
+                            <li><a href="#">Lịch sử từng trận đua và những "biến cố" của các mã nương đặc biệt</a></li>
+                            <li><a href="#">Lịch các giải đua của các mã nương sắp thi đấu</a></li>
+                            <li><a href="#">Bảng xếp hạng mã nương mạnh nhất Tracen</a></li>
+                            <li><a href="#">Thông tin giá cả thị trường sau cơn thịnh nộ của Oguri</a></li>
+                            <li><a href="#">Tổng hợp tin thể thao 24h</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+        </main>
+        <section class="bottom-grid">
+            <section class="category-section">
+                <h2 class="section-title red-tittle">MẸO</h2>
+                <article class="bottom-story">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQnGYmPbPbarbzcSJnAntcelQrHGT5IVdpiQ&s" alt="Still in Love">
+                    <h3><a href="#">Những cấm kỵ khi nói chuyện với Still in Love </a></h3>
+                </article>
+                <ul class="bottom-links">
+                    <li><a href="#">Tazuna chạy nhanh bằng Maruzensky, sự thật khiến các Trainer không khỏi rùng mình vì lý do </a></li>
+                    <li><a href="#">Một mã nương gần như giống Mejiro Mcqueen khiến cho nhiều người không khỏi ngạc nhiên</a></li>
+                </ul>
+            </section>
+            <section class="category-section">
+                <h2 class="section-title red-tittle">VỀ TRACEN</h2>
+                <article class="bottom-story">
+                    <img src="https://media.gametora.com/umamusume/article/grand_masters/grand_masters_title_illust.png" alt="Goddess">
+                    <h3><a href="#">Ba nữ thần đại diện cho Mã Nương</a></h3>
+                </article>
+                <ul class="bottom-links">
+                    <li><a href="#">Agnes Tachyon phản đối cuộc hôn nhân của Daiwa Scarlet</a></li>
+                    <li><a href="#">Dream Journey nổi điên, tẩn cho chục mã nương khác nhập viện</a></li>
+                </ul>
+            </section>
+        </section>
+        <footer>
+            <div class="footer-bar"></div>
+        </footer>
+    </div>
+</body>
+</html>
